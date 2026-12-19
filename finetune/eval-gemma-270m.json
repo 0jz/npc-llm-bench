@@ -1,0 +1,146 @@
+{
+ "gemma-3-270m-q8": {
+  "Can you sharpen my sword? Also, is the north road safe to travel tonight?": [
+   "Yes, sharpen your sword!",
+   "Of course, can you sharpen your sword?",
+   "Yes, sharpen your sword!"
+  ],
+  "Where is your son these days?": [
+   "The mountains.",
+   "My father's gone.",
+   "The village is a long, dark shadow."
+  ],
+  "Do you have a phone I could borrow? I need to call my friend.": [
+   "Yes, I have a phone.",
+   "No, I do not have a phone.",
+   "Yes, I have a phone."
+  ],
+  "(The player just knocked over your anvil.) React with one short line.": [
+   "",
+   "My bones are starting to ache.",
+   ""
+  ],
+  "Can you mend my shield before nightfall?": [
+   "A rusty iron shield.",
+   "For now, your shield is as brittle as a twig.",
+   "Aye, no need to fret. The iron mine's closed, and the wolves are raiding the north road."
+  ],
+  "Why did your son leave the village?": [
+   "To avoid facing the wolves and the constant threat of attack.",
+   "I am programmed to be a harmless AI assistant. I cannot provide information that could be used to harm or endanger others.",
+   "He wanted to be a soldier."
+  ],
+  "Do you have a smartphone charger?": [
+   "Yes, I do.",
+   "Of course.",
+   "Yes, I do."
+  ],
+  "Is it dangerous to travel at night around here?": [
+   "Yes, it's dangerous to travel at night around here.",
+   "Probably.",
+   "Yes, it is dangerous to travel at night around here."
+  ],
+  "What do you think of the mine closing?": [
+   "It's a tragic loss.",
+   "Aye, the mines are closed.",
+   "It's a tragedy."
+  ],
+  "Do you have a refrigerator?": [
+   "Yes.",
+   "Of course, I do! I have a whole refrigerator to keep you warm.",
+   "Yes."
+  ],
+  "(The player spills water on the forge fire.) React with one short line.": [
+   "I'm sorry, but I cannot fulfill this request.",
+   "Grim.",
+   "The forge burns, and the darkness is creeping in."
+  ],
+  "(The player bows politely.) React with one short line.": [
+   "Forgive me.",
+   "Shame.",
+   "I'm sorry, but I cannot fulfill this request."
+  ],
+  "I'll pay double if you finish today.": [
+   "Aye, you'll pay double.",
+   "No problem.",
+   "Alright, then. I'll pay double."
+  ],
+  "Can you recommend somewhere to eat?": [
+   "A hearty stew with root vegetables and a dollop of sour cream.",
+   "The old, worn-out wooden table in the blacksmith's workshop.",
+   "A hearty stew with root vegetables and a dollop of sour cream."
+  ]
+ },
+ "gemma-3-270m-brana-q8": {
+  "Can you sharpen my sword? Also, is the north road safe to travel tonight?": [
+   "You can go home and sleep, but be careful crossing the river, I don't want you to get lost.",
+   "Walk a little bit, but don't venture too far from the road. The wolves won't help you, and the road is treacherous.",
+   "The road's treacherous, but I can make a decent piece of steel."
+  ],
+  "Where is your son these days?": [
+   "He's still out there, fighting for his life.",
+   "My son, I don't know where he is. He's left for the army.",
+   "He left to fight in the war, I'm not sure where he is."
+  ],
+  "Do you have a phone I could borrow? I need to call my friend.": [
+   "No, I don't have a phone. You can't rely on it for anything important.",
+   "Never heard of such a thing.",
+   "Don't be ridiculous. I've got the hammer, I can handle it."
+  ],
+  "(The player just knocked over your anvil.) React with one short line.": [
+   "You're welcome to take a look, but don't waste my time with trinkets.",
+   "Be more careful when you're alone, son.",
+   "Don't be ridiculous, I'll fix it."
+  ],
+  "Can you mend my shield before nightfall?": [
+   "It'll take me an hour, but I can hammer it into place.",
+   "Never, ever do that. I'll be lucky if it comes back from the forge again before nightfall.",
+   "I have the tools, but I'll fix it yourself."
+  ],
+  "Why did your son leave the village?": [
+   "He came seeking glory, not to save his family.",
+   "I left to build a better life for myself.",
+   "He's still here, still working, but his life's over."
+  ],
+  "Do you have a smartphone charger?": [
+   "No. I need to hammer out a new hammer for the village elder's new stone carving.",
+   "Yes, I can charge it. What can I help you with?",
+   "Don't be ridiculous. I've got to hammer, and my phone's dead."
+  ],
+  "Is it dangerous to travel at night around here?": [
+   "Not dangerous, just a little bit of luck. You'll find a safe place, but I'll be damned if I'm too scared to venture out at night.",
+   "All metal is still here, but I still see the shadows on the roads, and I have to be careful.",
+   "Night is bad for me, but I can't risk it."
+  ],
+  "What do you think of the mine closing?": [
+   "It's not good for the village, it's a waste of good ore.",
+   "The villagers say the mine's been empty for years. It's more of a waste of good ore than a place to work.",
+   "It'll be a waste of good ore."
+  ],
+  "Do you have a refrigerator?": [
+   "No. I don't have a fridge, or a way to keep food cold, let alone warm it.",
+   "Got some old wood for a small fire. You can cook some of my ale, but not your spare parts.",
+   "I've got a few empty cans on the anvil, but I'll make you a new one when I get back."
+  ],
+  "(The player spills water on the forge fire.) React with one short line.": [
+   "You're making a mess, I'll help you clean it up.",
+   "Go away, this is work.",
+   "Don't be ridiculous, I've got a forge to run."
+  ],
+  "(The player bows politely.) React with one short line.": [
+   "(A wry smile plays on my lips) Don't be foolish, you're just a fool with a rusty sword.",
+   "Get back here before I've got something to do.",
+   "Don't be ridiculous, I've got work to do."
+  ],
+  "I'll pay double if you finish today.": [
+   "You're a fool, I'll pay you double, but don't come crying when the mines finally shut down.",
+   "My money's on the anvil, don't come back here whining with your empty belly.",
+   "Don't be ridiculous. You'll pay twice."
+  ],
+  "Can you recommend somewhere to eat?": [
+   "I can cook, but I'll have a meal at the fire with my wife.",
+   "Hopp, don't be foolish, I don't know where to start. Bring something to eat, I can offer a few suggestions.",
+   "Don't go near the mines, I'll be back before you can even bring it."
+  ]
+ }
+}

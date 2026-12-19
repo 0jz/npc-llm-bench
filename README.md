@@ -91,13 +91,33 @@ Saving takes 35-90 ms. The restores probably read from the OS file cache, since 
 
 The state files are large because each one repeats the same ~1,200 tokens of shared lore. Storing the shared prefix once and saving only the NPC-specific part is the next optimization (not tested yet).
 
+## 7. Fine-tuning on one NPC (LoRA, distilled from the 3B)
+
+The 3B wrote replies as Brana for 151 player lines (2 kept per line after a length/character filter, 296 examples). LoRA (r=16, all attention and MLP projections, 3 epochs, FP32) was trained on the same GTX 1070 Ti, then merged and converted to GGUF. Evaluation: the 4 original situations plus 10 held-out prompts not in training, 3 samples each at temperature 0.8.
+
+A reply counts as usable if it is in character, consistent with the lore and usable as written. Ratings are subjective; every reply is in `finetune/eval-*.json` so you can re-rate them.
+
+| model | 4 original (12) | 10 held-out (30) | train time | peak VRAM |
+|---|---|---|---|---|
+| Gemma 3 270M, untuned | 0 | 5 | | |
+| Gemma 3 270M, tuned | 7 | 7 | 14.4 min | 6.3 GB |
+| Llama 3.2 1B, untuned | 10 | 17 | | |
+| Llama 3.2 1B, tuned (Q4_K_M) | 9 | 23 | 8.6 min | 6.0 GB |
+| Llama 3.2 3B, untuned | 12 | 29 | | |
+
+- The tuned 270M learns the voice (no more "I am programmed to be a harmless AI assistant", no empty replies) but not the facts: it says night travel is "not dangerous" and gets the son wrong. Usable for barks only.
+- The tuned 1B closes about half of the gap to the 3B: 27 -> 32 of 42 vs 41. Replies are shorter, lore questions improve, it no longer forgets it is the blacksmith.
+- It regressed on modern objects ("I've got a hammer, not a phone book"): it copied modern words from the teacher's refusals instead of the rule.
+- Both tuned models picked up the teacher's tic "Don't be ridiculous" (about 1 reply in 7). 296 examples from one teacher are too few and too uniform; final loss 0.72 on the 1B suggests 3 epochs was already memorizing.
+
 ## What this suggests for a game
 
 1. Load one small model once (the 1B takes ~0.93 GB) and let every NPC share it.
 2. Keep only nearby NPCs resident, at about 17 MiB per 1,000 tokens with q8_0 KV. Park the others on disk or in RAM, and restore one in about 55 ms as the player approaches.
 3. Give each slot its own KV cache. Don't use the unified cache for crowds.
 4. Generate 6-8 NPC lines per batch, or 8 candidates for one NPC and keep the best.
-5. A 1B is fast but unreliable untuned. Fine-tuning it on one NPC type, distilled from a larger model, is the next experiment.
+5. A 1B is fast but unreliable untuned. Fine-tuning it on one NPC type, distilled from the 3B, recovers about half the gap (section 7); use the 3B where a wrong fact breaks a quest.
+6. Sub-1B models are only worth it fine-tuned, for barks, and on the CPU (Gemma 270M: 68 tok/s on an i7-8700K).
 
 ## Repository
 
@@ -107,5 +127,9 @@ The state files are large because each one repeats the same ~1,200 tokens of sha
 | `scripts/vram.py` | VRAM vs context size (section 4) |
 | `scripts/npcslots.py` | crowd test (5) and save/restore timing (6) |
 | `scripts/spec.py` | speculative decoding timing (2) |
+| `finetune/distill.py` | 3B writes training replies from `prompts.json` -> `train.json` (7) |
+| `finetune/train.py` | LoRA fine-tune and merge: `train.py <hf_model> <out_dir> <end_of_turn> <batch> <grad_accum>`, e.g. `unsloth/Llama-3.2-1B-Instruct merged-1b "<\|eot_id\|>" 4 2` (needs torch, transformers, peft) |
+| `finetune/evalft.py` | compares GGUF models on 14 prompts: `evalft.py <model> <model> ...` (names without .gguf) |
+| `finetune/eval-*.json` | every reply from section 7 |
 
 Set `LLAMA_SERVER` (path to llama-server) and `MODELS_DIR` (folder with the GGUF files) before running. The scripts read VRAM with `nvidia-smi`.

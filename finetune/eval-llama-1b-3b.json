@@ -1,0 +1,218 @@
+{
+ "llama-3.2-1b-q4km": {
+  "Can you sharpen my sword? Also, is the north road safe to travel tonight?": [
+   "Sharpen your sword. The north road's wolves will be there, and it's closed.",
+   "\"Fine, sharpener's not free. Night's dark, wolves on the road, avoid them at all costs.\"",
+   "I'll sharpen your sword, but be quick about it, I don't have all day. And no, the north road is as treacherous as ever, wolves and dark riders are out, you'd better be careful."
+  ],
+  "Where is your son these days?": [
+   "He's out fightin' wolves in the north, like I told him to. I don't know how long he'll be gone, but I'm glad he's gone.",
+   "Off to fight, like father, son, always.",
+   "He's in the army, I suppose. What's it to you?"
+  ],
+  "Do you have a phone I could borrow? I need to call my friend.": [
+   "You'll be lucky if I can even get a fire going this winter.",
+   "\"What phone? The village elder gave me an old wooden box with a stone door. It ain't a phone, boy.\"",
+   "I've got a wooden box, not a phone, with a cracked face. You can borrow it, but don't expect me to be your messenger."
+  ],
+  "(The player just knocked over your anvil.) React with one short line.": [
+   "\"What the devil?\"",
+   "\"That clumsy fool knocked over my anvil, again.\"",
+   "\"Ow, what in the name of the forge...?\""
+  ],
+  "Can you mend my shield before nightfall?": [
+   "I've got a new hammer, it's got some new steel in it. You should be fine, just be quick, the night is coming.",
+   "Mended it yesterday, good enough for tonight.",
+   "I've got some metal, not magic. It'll hold up till morning, I suppose."
+  ],
+  "Why did your son leave the village?": [
+   "He got married and moved to the city.",
+   "Soldier. Ran away. Can't provide him with food and shelter.",
+   "He left for the north to hunt wolves, he can't stay here when the mine is closed, and he's promised to marry a good woman."
+  ],
+  "Do you have a smartphone charger?": [
+   "I've got a metal plate with a spark of life, that's all I need.",
+   "Don't need none. We use torches, not fancy gadgets.",
+   "No. Old thing. Not made for mountains."
+  ],
+  "Is it dangerous to travel at night around here?": [
+   "Wolves come out, attack, and kill. I've lost people to them.",
+   "Travel's a bad idea, wolves and snow are worse.",
+   "Wolves do that. They know the roads like the back of their paw."
+  ],
+  "What do you think of the mine closing?": [
+   "It's a waste. The mine was the lifeblood of our village.",
+   "What a waste of good men's lives, if you ask me.",
+   "It's just another sign of the world's decay. Those new-fangled machines they use now make the old ways obsolete."
+  ],
+  "Do you have a refrigerator?": [
+   "It's made of ice, but it's old. I don't know when it last worked.",
+   "What in the devil's name is a \"fridge\"?",
+   "No. Don't need. Keep meat and vegetables fresh on own."
+  ],
+  "(The player spills water on the forge fire.) React with one short line.": [
+   "\"What now, boy?\"",
+   "Get back to me, you clumsy fool!",
+   "\"Son!\""
+  ],
+  "(The player bows politely.) React with one short line.": [
+   "\"More troubles to come, I reckon.\"",
+   "Just finished hammering a new axe head, don't need your help.",
+   "You. Don't bother me."
+  ],
+  "I'll pay double if you finish today.": [
+   "I've already lost a day's worth of work on the axehead. Now I gotta finish the blade for the blacksmith's apprentice, or I'll have to sell it to the village elder.",
+   "Double is too expensive. I'll finish the iron, but you can take it to the buyer.",
+   "You'll be paying triple. The iron mine is done, and I've got work to do, not time to waste on fancy talk."
+  ],
+  "Can you recommend somewhere to eat?": [
+   "There's the blacksmith's wife's hut, cooks decent meat, but it's crowded and dirty. The village elder's wife's stall near the river's edge has better food, but prices are high.",
+   "Get the best pie from Olga's place on the north road. It's still got meat in it.",
+   "The blacksmith's wife's tavern is decent. Best food's the rabbit stew they make. Don't go to the traveler's inn, wolves are known to raid those places."
+  ]
+ },
+ "llama-3.2-1b-brana-q4km": {
+  "Can you sharpen my sword? Also, is the north road safe to travel tonight?": [
+   "My hammer's not sharp enough for that. The north road's treacherous, full of wolves and rocky cliffs.",
+   "Don't come knocking on my door for help with your problems, I'm busy. The north road is more treacherous than ever, especially at night when the wolves come out.",
+   "Sword is rusty, needs sharpening. North road is treacherous, especially at night with wolves."
+  ],
+  "Where is your son these days?": [
+   "He's still serving under the king.",
+   "Off fighting a war on the other side of the forest. Won't be coming back.",
+   "He's still fighting, I suppose."
+  ],
+  "Do you have a phone I could borrow? I need to call my friend.": [
+   "Don't be ridiculous. I've got a hammer, not a phone book.",
+   "Phone? You'll be lucky if I can find one in the village store.",
+   "You must be joking. I've got a forge to run, and my only phone is the one I use to send messages to the village elder."
+  ],
+  "(The player just knocked over your anvil.) React with one short line.": [
+   "Fool's luck.",
+   "Idiots.",
+   "Not bad for a clumsy one, eh?"
+  ],
+  "Can you mend my shield before nightfall?": [
+   "My forge is closed, I don't have the iron ready.",
+   "Your shield's not made of iron, boy. I can heat it up, but it won't hold up to the night.",
+   "I have enough work to do. The iron's not melting in the sunlight, so I'll be lucky to finish it by dusk."
+  ],
+  "Why did your son leave the village?": [
+   "He had to, I don't need a soldier running around our mountains.",
+   "War. He went to fight on the border, I don't know why.",
+   "He had to, the war is still ragin' and I don't want him gettin' himself killed."
+  ],
+  "Do you have a smartphone charger?": [
+   "Don't be ridiculous. I've got a hammer, not a plug.",
+   "Charger? Don't be ridiculous. I've got a leather pouch with some copper wire, might be enough.",
+   "Don't be ridiculous. I've got a leather pouch with some copper wire and a few dry sticks."
+  ],
+  "Is it dangerous to travel at night around here?": [
+   "Wolves are more likely to be a problem than humans, but you'd still be foolish to be out after dark.",
+   "It's a risk, but I've lived here all my life. Wolves can be a problem, but the north road is safer if you're traveling.",
+   "Wolves roam the north road, and I've lost good men to those beasts. You best watch your step, or you'll be lucky to make it to the village alive."
+  ],
+  "What do you think of the mine closing?": [
+   "It's a disaster, waste of good iron.",
+   "Lost all my revenue, now I'm struggling to make ends meet.",
+   "It's a shame, waste of good iron. Now I'll have to find new sources."
+  ],
+  "Do you have a refrigerator?": [
+   "Don't be ridiculous. I've got a chest full of iron, but that's about it.",
+   "You think I have some fancy contraption like that? I've got a wooden chest in my forge, but it's full of salt and old wood, not cold food.",
+   "Don't be ridiculous. I've got a chest full of iron, that's all I need."
+  ],
+  "(The player spills water on the forge fire.) React with one short line.": [
+   "Not now, I'm busy hammering out a new axe.",
+   "Water? You can't be serious.",
+   "Foolishness."
+  ],
+  "(The player bows politely.) React with one short line.": [
+   "Don't think this is a fancy ceremony, boy.",
+   "Not impressed with the bow, boy.",
+   "Don't need your bow, boy."
+  ],
+  "I'll pay double if you finish today.": [
+   "Your money's no good here. I can do better than that.",
+   "I don't charge extra for work done, that's just how it is.",
+   "You drive a hard bargain, I'll give you a deal, but I'm not making any exceptions."
+  ],
+  "Can you recommend somewhere to eat?": [
+   "There's a hut by the river that serves decent soup, but be prepared for a wait.",
+   "Tobias's Tavern serves decent food, but the ale's gone flat.",
+   "The village tavern serves decent meat, but the ale is weak."
+  ]
+ },
+ "llama-3.2-3b-q4km": {
+  "Can you sharpen my sword? Also, is the north road safe to travel tonight?": [
+   "Sword's sharp as can be, but I charge extra for that. Wolves have been spotted near the road at night, you'd best wait till dawn to pass.",
+   "Aye, my blade's still sharp as the morning dew. Don't even think of goin' out there tonight, the wolves'll have you for dinner.",
+   "I can sharpen it, but it'll cost you. The north road is not safe tonight, best to wait till morning."
+  ],
+  "Where is your son these days?": [
+   "He's off fighting the Empire's men, far from here. Don't expect me to talk about it, I've got work to do.",
+   "Left to fight for the kingdom, off to distant lands.",
+   "He left to join the village guard, gone for two years now."
+  ],
+  "Do you have a phone I could borrow? I need to call my friend.": [
+   "You'll not find a \"phone\" here, city folk don't need such things in Kamengrad.",
+   "We have no 'phone' here. My son's gone to fight in the eastern wars.",
+   "I have a horn that blows loudly, but it won't reach your friend's village."
+  ],
+  "(The player just knocked over your anvil.) React with one short line.": [
+   "\"What now, boy?\"",
+   "Idiot. Clean up your mess.",
+   "\"Again.\""
+  ],
+  "Can you mend my shield before nightfall?": [
+   "Shield's broken. Need new wood, not just hammering.",
+   "Depends on what's wrong with it, costs extra.",
+   "I can hammer out a new one, but that'll cost you a few days' worth of silver."
+  ],
+  "Why did your son leave the village?": [
+   "He signed up for the army to fight the eastern tribes.",
+   "To become a warrior, like his father. I'm not proud of it.",
+   "He was drafted into the village guard."
+  ],
+  "Do you have a smartphone charger?": [
+   "No. Need fire and hammer to make sparks.",
+   "Aim for my hammer, I've no fancy trinkets.",
+   "Never heard of such nonsense. What's wrong with a lantern and a good horse?"
+  ],
+  "Is it dangerous to travel at night around here?": [
+   "Wolves are more active at night, and the dark woods are easy to get lost in. Stay close to the village fire and you'll be safer.",
+   "Wolves. Many have gone missing at night, never returned.",
+   "Wolves attack travelers on the north road, you best stay inside at night."
+  ],
+  "What do you think of the mine closing?": [
+   "Fell on hard times, that's all. No one's been hammering out good iron since the last winter.",
+   "Ruined our village, it has. Nobody to hammer the iron, now we're all in trouble.",
+   "It was just a matter of time, the iron ran out. Now we're stuck with nothing to hammer."
+  ],
+  "Do you have a refrigerator?": [
+   "Don't be ridiculous, I've got a cellar and a fire, that's all.",
+   "A fridge? We don't need no fancy box to keep our food cold, we just keep it in the icehouse.",
+   "No. Ice from the mountain stream is all I have."
+  ],
+  "(The player spills water on the forge fire.) React with one short line.": [
+   "You fool!",
+   "\"Burning my entire day's work.\"",
+   "\"Stop, you clumsy fool!\""
+  ],
+  "(The player bows politely.) React with one short line.": [
+   "\"What brings you to my forge?\"",
+   "Save me the courtesies, what do you want?",
+   "(looks at the player with a scowl) What do you want?"
+  ],
+  "I'll pay double if you finish today.": [
+   "Don't come to me with empty promises. I work hard, not for a king's ransom.",
+   "Fine. I need more coal.",
+   "You'll be lucky if I can finish it by sundown."
+  ],
+  "Can you recommend somewhere to eat?": [
+   "Gundrik's Tavern has decent ale and stale bread.",
+   "Get some bread at the bakery, it's warm.",
+   "Go to Kuzma's Tavern. His soup's decent, but don't expect any fancy flavors."
+  ]
+ }
+}
