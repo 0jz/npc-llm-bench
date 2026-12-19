@@ -102,7 +102,8 @@ A reply counts as usable if it is in character, consistent with the lore and usa
 | Gemma 3 270M, untuned | 0 | 5 | | |
 | Gemma 3 270M, tuned | 7 | 7 | 14.4 min | 6.3 GB |
 | Llama 3.2 1B, untuned | 10 | 17 | | |
-| Llama 3.2 1B, tuned (Q4_K_M) | 9 | 23 | 8.6 min | 6.0 GB |
+| Llama 3.2 1B, tuned v1 (296 examples, 3 epochs, Q4_K_M) | 9 | 23 | 8.6 min | 6.0 GB |
+| Llama 3.2 1B, tuned v2 (1,872 examples, 2 epochs, Q4_K_M) | 8 | **27** | 36 min | 6.0 GB |
 | Llama 3.2 3B, untuned | 12 | 29 | | |
 
 - The tuned 270M learns the voice (no more "I am programmed to be a harmless AI assistant", no empty replies) but not the facts: it says night travel is "not dangerous" and gets the son wrong. Usable for barks only.
@@ -110,13 +111,24 @@ A reply counts as usable if it is in character, consistent with the lore and usa
 - It regressed on modern objects ("I've got a hammer, not a phone book"): it copied modern words from the teacher's refusals instead of the rule.
 - Both tuned models picked up the teacher's tic "Don't be ridiculous" (about 1 reply in 7). 296 examples from one teacher are too few and too uniform; final loss 0.72 on the 1B suggests 3 epochs was already memorizing.
 
+
+### v2: more data, stricter filters, a calibrated judge
+
+`distill2.py` has the 3B write about 1,000 player lines across 13 topics plus barks (a third of them modern objects or attempts to break character), drops any line too close to the 14 test prompts, then keeps 2 of up to 5 teacher replies per line. A reply is dropped if it contains a modern word (even in a refusal), reuses a 3-word opener more than 6 times, or fails a fact check by the 3B. Result: 1,872 examples from 936 lines.
+
+The fact check needed calibration (`judgecal.py`, 10 known-good and 10 known-bad replies). Asked "does this reply contradict the facts?", the 3B kept only 2/10 good replies and rejected almost the whole dataset. Asked "is this reply consistent with the facts?", it kept 10/10 good and 2/10 bad.
+
+- Held-out prompts: 23 -> 27 of 30, close to the 3B's 29. The "Don't be ridiculous" tic is gone (0 of 42 replies, was 6). Final loss 1.27 vs 0.72, so less memorization.
+- The direct phone question got worse ("I've got a few rusty old ones lying around."). The test-set filter removed every training line close to "Can I borrow your phone?", so the plainest form of the question was never trained. A few dozen direct "do you have a [modern thing]" lines with objects not in the test set should fix it.
+- Totals over 42 replies: untuned 1B 27, v1 32, v2 35, 3B 41. Replies are in `finetune/eval-1b-v1-vs-v2.json`.
+
 ## What this suggests for a game
 
 1. Load one small model once (the 1B takes ~0.93 GB) and let every NPC share it.
 2. Keep only nearby NPCs resident, at about 17 MiB per 1,000 tokens with q8_0 KV. Park the others on disk or in RAM, and restore one in about 55 ms as the player approaches.
 3. Give each slot its own KV cache. Don't use the unified cache for crowds.
 4. Generate 6-8 NPC lines per batch, or 8 candidates for one NPC and keep the best.
-5. A 1B is fast but unreliable untuned. Fine-tuning it on one NPC type, distilled from the 3B, recovers about half the gap (section 7); use the 3B where a wrong fact breaks a quest.
+5. A 1B is fast but unreliable untuned. Fine-tuning it on one NPC type, distilled from the 3B, gets close to the 3B on new questions with ~1,900 examples (section 7); use the 3B where a wrong fact breaks a quest.
 6. Sub-1B models are only worth it fine-tuned, for barks, and on the CPU (Gemma 270M: 68 tok/s on an i7-8700K).
 
 ## Repository
@@ -128,8 +140,10 @@ A reply counts as usable if it is in character, consistent with the lore and usa
 | `scripts/npcslots.py` | crowd test (5) and save/restore timing (6) |
 | `scripts/spec.py` | speculative decoding timing (2) |
 | `finetune/distill.py` | 3B writes training replies from `prompts.json` -> `train.json` (7) |
-| `finetune/train.py` | LoRA fine-tune and merge: `train.py <hf_model> <out_dir> <end_of_turn> <batch> <grad_accum>`, e.g. `unsloth/Llama-3.2-1B-Instruct merged-1b "<\|eot_id\|>" 4 2` (needs torch, transformers, peft) |
+| `finetune/train.py` | LoRA fine-tune and merge: `train.py <hf_model> <out_dir> <end_of_turn> <batch> <grad_accum> [epochs] [data.json]`, e.g. `unsloth/Llama-3.2-1B-Instruct merged-1b "<\|eot_id\|>" 4 2` (needs torch, transformers, peft) |
 | `finetune/evalft.py` | compares GGUF models on 14 prompts: `evalft.py <model> <model> ...` (names without .gguf) |
+| `finetune/distill2.py` | v2 dataset: 3B writes player lines and replies, filters, judge -> `prompts2.json`, `train2.json` |
+| `finetune/judgecal.py` | judge phrasing calibration on known good/bad replies |
 | `finetune/eval-*.json` | every reply from section 7 |
 
 Set `LLAMA_SERVER` (path to llama-server) and `MODELS_DIR` (folder with the GGUF files) before running. The scripts read VRAM with `nvidia-smi`.

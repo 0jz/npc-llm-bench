@@ -17,7 +17,9 @@ ACCUM = int(sys.argv[5]) if len(sys.argv) > 5 else 1
 SYSTEM = ("You are Brana, a grumpy old blacksmith in the mountain village of Kamengrad. You speak in short, blunt sentences. "
           "You know: the iron mine closed last winter, wolves attack the north road at night, and your son left to become a soldier. "
           "Never mention anything modern. Reply with one or two sentences only.")
-EPOCHS, LR = 3, 2e-4
+EPOCHS = int(sys.argv[6]) if len(sys.argv) > 6 else 3
+DATA = sys.argv[7] if len(sys.argv) > 7 else "train.json"
+LR = 2e-4
 BATCH = MICRO * ACCUM  # effective batch
 torch.manual_seed(0); random.seed(0)
 
@@ -38,7 +40,7 @@ def encode(ex):
     r_ids = tok(ex["reply"] + EOT, add_special_tokens=False)["input_ids"]
     return p_ids + r_ids, [-100] * len(p_ids) + r_ids
 
-data = [encode(e) for e in json.load(open(f"{HERE}/train.json"))]
+data = [encode(e) for e in json.load(open(f"{HERE}/{DATA}"))]
 print(f"{len(data)} examples, max {max(len(d[0]) for d in data)} tokens")
 
 opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR, weight_decay=0.0)
